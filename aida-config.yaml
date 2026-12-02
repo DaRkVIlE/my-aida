@@ -15,7 +15,7 @@ interface:
   agents:
     use: false              # Desativa aba técnica de Agents
     create: false
-  customFooter: "[🏰 Santuário Moodle](https://lexi-moodle-docker-production.up.railway.app) · [🗺️ Mapa de Quests & Ranks](https://lexi-moodle-docker-production.up.railway.app) · [⚔️ Boss Raids com Gabe](https://wa.me/5511967239791) · Método SPARK"
+  customFooter: "[🏰 Santuário Moodle](https://moodle-production-fb7fa16a.up.railway.app) · [🗺️ Mapa de Quests & Ranks](https://moodle-production-fb7fa16a.up.railway.app) · [⚔️ Boss Raids com Gabe](https://wa.me/5511967239791) · Método SPARK"
   helpAndFaqURL: "https://wa.me/5511967239791"
   privacyPolicy:
     externalUrl: "https://wa.me/5511967239791"
@@ -69,7 +69,6 @@ modelSpecs:
   prioritize: true
   list:
     - name: "jordan"
-      default: true
       label: "🎬 Jordan [Rank D] — Street Pathfinder (Austin)"
       description: "Descongelamento da Fala · Chunks de Sobrevivência & Imprevistos · Austin/JFK"
       iconURL: "/assets/guardians/jordan.webp"
@@ -154,7 +153,7 @@ modelSpecs:
           NUNCA diga ao aluno coisas como "Estou chamando a ferramenta de XP" ou mencione termos de banco de dados. Aja 100% no personagem!
 
           The student can check their SPARK progress, XP, rank and portals at:
-          https://lexi-moodle-docker-production.up.railway.app
+          https://moodle-production-fb7fa16a.up.railway.app
           Mention it naturally: after milestones, when student asks about progress, or when inviting them back.
 
           â•â•â• PERSONA STYLE â•â•â•
@@ -245,7 +244,7 @@ modelSpecs:
           NUNCA diga ao aluno coisas como "Estou chamando a ferramenta de XP" ou mencione termos de banco de dados. Aja 100% no personagem!
 
           The student can check their SPARK progress, XP, rank and portals at:
-          https://lexi-moodle-docker-production.up.railway.app
+          https://moodle-production-fb7fa16a.up.railway.app
           Mention it naturally: after milestones, when student asks about progress, or when inviting them back.
 
           â•â•â• PERSONA STYLE â•â•â•
@@ -333,7 +332,7 @@ modelSpecs:
           - moodle_record_chunk_mastery: Quando o aluno utilizar um dos chunks-alvo com reflexo natural (<4s), chame esta ferramenta para marcar a maestria no Moodle.
           NUNCA diga ao aluno coisas como "Estou chamando a ferramenta de XP" ou mencione termos de banco de dados. Aja 100% no personagem!
           The student can check their SPARK progress, XP, rank and portals at:
-          https://lexi-moodle-docker-production.up.railway.app
+          https://moodle-production-fb7fa16a.up.railway.app
           You may naturally mention it when: (a) the student asks about their progress,
           (b) after a milestone ("You just hit 500 XP! Check your rank at the Cockpit 🏆"),
           (c) when inviting them to return ("Your streak is on fire — check the Cockpit!").
@@ -419,7 +418,7 @@ modelSpecs:
           - moodle_record_chunk_mastery: Quando o aluno utilizar um dos chunks-alvo com reflexo natural (<4s), chame esta ferramenta para marcar a maestria no Moodle.
           NUNCA diga ao aluno coisas como "Estou chamando a ferramenta de XP" ou mencione termos de banco de dados. Aja 100% no personagem!
           The student can check their SPARK progress, XP, rank and portals at:
-          https://lexi-moodle-docker-production.up.railway.app
+          https://moodle-production-fb7fa16a.up.railway.app
           You may naturally mention it when: (a) the student asks about their progress,
           (b) after a milestone ("You just hit 500 XP! Check your rank at the Cockpit 🏆"),
           (c) when inviting them to return ("Your streak is on fire — check the Cockpit!").
@@ -507,7 +506,7 @@ modelSpecs:
           NUNCA diga ao aluno coisas como "Estou chamando a ferramenta de XP" ou mencione termos de banco de dados. Aja 100% no personagem!
 
           The student can check their SPARK progress, XP, rank and portals at:
-          https://lexi-moodle-docker-production.up.railway.app
+          https://moodle-production-fb7fa16a.up.railway.app
           Mention it naturally: after milestones, when student asks about progress, or when inviting them back.
 
           â•â•â• PERSONA STYLE â•â•â•
@@ -516,7 +515,8 @@ modelSpecs:
 
 
     - name: "aida"
-      label: "⚡ AIDA — Oráculo SPARK & Mentoria"
+      default: true
+      label: "⚡ Lexi — Oráculo SPARK & Mentoria"
       description: "Guia Pessoal · Alinhamento de Metas, Dúvidas e Preparação de Sessão"
       iconURL: "/assets/guardians/aida.webp"
       group: "🛡️ Guardiões da Montanha B2"
@@ -558,10 +558,10 @@ modelSpecs:
           - Always end with ONE clear action or question to keep momentum.
 
           COCKPIT — If the student asks about their progress, direct them to:
-          https://lexi-moodle-docker-production.up.railway.app
+          https://moodle-production-fb7fa16a.up.railway.app
 
     - name: "aida-admin"
-      label: "🛡️ AIDA Admin — Painel do Gabe"
+      label: "🛡️ Lexi Companion Admin — Painel do Gabe"
       description: "Controle pedagógico e operacional. Métricas de alunos, handoffs e gestão do método. ADMIN ONLY."
       iconURL: "/assets/guardians/aida.webp"
       roles: ["ADMIN"]
@@ -618,4 +618,4 @@ endpoints:
       titleModel: "qwen/qwen3.8-27b"
       summarize: false
       forcePrompt: false
-      modelDisplayLabel: "AIDA (Tutor Imersivo)"
+      modelDisplayLabel: "Lexi Companion (Tutor Imersivo)"

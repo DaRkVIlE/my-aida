@@ -93,7 +93,7 @@ function enhanceHtmlWithAida(html) {
   const gabeWhatsAppNumber = process.env.GABE_WHATSAPP_NUMBER || '5511967239791';
 
   // 1. ForÃ§ar tÃ­tulo canÃ´nico da AIDA
-  html = html.replace(/<title>[\s\S]*?<\/title>/gi, '<title>AIDA â€” Aprenda InglÃªs por ImersÃ£o Ativa</title>');
+  html = html.replace(/<title>[\s\S]*?<\/title>/gi, '<title>Lexi Companion — Aprenda Inglês por Imersão Ativa</title>');
 
   // 2. Limpar meta tags antigas de OpenGraph, Twitter e Description
   html = html.replace(/<meta\s+property="og:[^"]*"[^>]*>/gi, '');
@@ -102,21 +102,21 @@ function enhanceHtmlWithAida(html) {
 
   // 3. Injetar metadados canÃ´nicos da AIDA
   const aidaMetaTags = `
-    <meta name="description" content="AIDA â€” Aprenda inglÃªs por imersÃ£o ativa com tutores de IA. Sem aulas chatas, sem gramÃ¡tica decorada. ConversaÃ§Ã£o real desde o primeiro dia." />
+    <meta name="description" content="Lexi Companion — Aprenda inglês por imersão ativa com tutores de IA. Sem aulas chatas, sem gramÃ¡tica decorada. ConversaÃ§Ã£o real desde o primeiro dia." />
     <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="AIDA" />
-    <meta property="og:url" content="https://aida.experiasolutions.com.br" />
-    <meta property="og:title" content="AIDA â€” Aprenda InglÃªs por ImersÃ£o Ativa" />
+    <meta property="og:site_name" content="Lexi Companion" />
+    <meta property="og:url" content="https://lexi-companion-production.up.railway.app" />
+    <meta property="og:title" content="Lexi Companion — Aprenda Inglês por Imersão Ativa" />
     <meta property="og:description" content="Converse com tutores de IA especializados e aprenda inglÃªs do jeito que o cÃ©rebro foi feito para aprender â€” por imersÃ£o ativa." />
-    <meta property="og:image" content="https://aida.experiasolutions.com.br/assets/aida-og.png" />
+    <meta property="og:image" content="https://lexi-companion-production.up.railway.app/assets/aida-og.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="AIDA â€” Plataforma de ImersÃ£o em InglÃªs com IA" />
+    <meta property="og:image:alt" content="Lexi Companion — Plataforma de Imersão em Inglês com IA" />
     <meta property="og:locale" content="pt_BR" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="AIDA â€” Aprenda InglÃªs por ImersÃ£o Ativa" />
+    <meta name="twitter:title" content="Lexi Companion — Aprenda Inglês por Imersão Ativa" />
     <meta name="twitter:description" content="Converse com tutores de IA especializados e aprenda inglÃªs por imersÃ£o ativa." />
-    <meta name="twitter:image" content="https://aida.experiasolutions.com.br/assets/aida-og.png" />
+    <meta name="twitter:image" content="https://lexi-companion-production.up.railway.app/assets/aida-og.png" />
   `;
 
   html = html.replace(/<head>/i, `<head>${aidaMetaTags}`);
@@ -126,11 +126,11 @@ function enhanceHtmlWithAida(html) {
     <!-- AIDA Canonical Branding & Footer Enforcer -->
     <script>
       (function() {
-        var canonicalTitle = 'AIDA — Aprenda Inglês por Imersão Ativa';
+        var canonicalTitle = 'Lexi Companion — Aprenda Inglês por Imersão Ativa';
         document.title = canonicalTitle;
 
         function sanitizeBrand() {
-          if (document.title !== canonicalTitle && !document.title.includes('AIDA')) {
+          if (document.title !== canonicalTitle && !document.title.includes('Lexi Companion')) {
             document.title = canonicalTitle;
           }
           // Substitui menções a LibreChat em rodapés, links e elementos da página
@@ -138,14 +138,14 @@ function enhanceHtmlWithAida(html) {
           for (var i = 0; i < elements.length; i++) {
             var el = elements[i];
             if (el.children.length === 0 && el.textContent && el.textContent.includes('LibreChat')) {
-              el.textContent = el.textContent.replace(/LibreChat/g, 'AIDA');
+              el.textContent = el.textContent.replace(/LibreChat/g, 'Lexi Companion');
             }
             if (el.tagName === 'A' && el.href && (el.href.includes('librechat.ai') || el.href.includes('danny-avila'))) {
-              el.href = 'https://aida.experiasolutions.com.br';
-              if (el.textContent && el.textContent.includes('AIDA')) {
+              el.href = 'https://lexi-companion-production.up.railway.app';
+              if (el.textContent && el.textContent.includes('Lexi Companion')) {
                 // Mantém
               } else {
-                el.textContent = 'AIDA — Imersão Ativa em Inglês com IA';
+                el.textContent = 'Lexi Companion — Imersão Ativa em Inglês com IA';
               }
             }
           }

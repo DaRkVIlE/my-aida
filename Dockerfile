@@ -20,20 +20,20 @@ RUN node -e "\
 const fs = require('fs');\
 const path = '/app/client/dist/index.html';\
 let html = fs.readFileSync(path, 'utf8');\
-html = html.replace(/<title>[\\s\\S]*?<\\/title>/gi, '<title>LexiQuest · AIDA Cyber-Zen RPG</title>');\
-html = html.replace(/<meta name=\"description\".*?>/, '<meta name=\"description\" content=\"AIDA — Aprenda inglês por imersão ativa com tutores de IA. Sem aulas chatas, sem gramática decorada. Conversação real desde o primeiro dia.\" />');\
+html = html.replace(/<title>[\\s\\S]*?<\\/title>/gi, '<title>LexiQuest · Lexi Companion</title>');\
+html = html.replace(/<meta name=\"description\".*?>/, '<meta name=\"description\" content=\"Lexi Companion — Aprenda inglês por imersão ativa com tutores de IA. Sem aulas chatas, sem gramática decorada. Conversação real desde o primeiro dia.\" />');\
 html = html.replace(/assets\/favicon-32x32\.png/g, 'assets/logo.svg');\
 html = html.replace(/assets\/favicon-16x16\.png/g, 'assets/logo.svg');\
 html = html.replace(/assets\/apple-touch-icon-180x180\.png/g, 'assets/logo.svg');\
 html = html.replace(/type=\"image\/png\"/g, 'type=\"image/svg+xml\"');\
-const ogTags = '<link rel=\"stylesheet\" href=\"/assets/rpg-theme.css\" />\\n<meta property=\"og:title\" content=\"LexiQuest · AIDA Cyber-Zen RPG\" />\\n<meta property=\"og:image\" content=\"https://lexi-moodle-docker-production.up.railway.app/assets/aida-og.png\" />\\n<meta property=\"og:description\" content=\"Converse com tutores de IA especializados e aprenda inglês do jeito que o cérebro foi feito para aprender — por imersão.\" />\\n<meta name=\"twitter:card\" content=\"summary_large_image\" />\\n<meta name=\"twitter:image\" content=\"https://lexi-moodle-docker-production.up.railway.app/assets/aida-og.png\" />\\n';\
+const ogTags = '<link rel=\"stylesheet\" href=\"/assets/rpg-theme.css\" />\\n<meta property=\"og:title\" content=\"LexiQuest · Lexi Companion\" />\\n<meta property=\"og:image\" content=\"https://lexi-companion-production.up.railway.app/assets/aida-og.png\" />\\n<meta property=\"og:description\" content=\"Converse com tutores de IA especializados no Lexi Companion e aprenda inglês do jeito que o cérebro foi feito para aprender — por imersão.\" />\\n<meta name=\"twitter:card\" content=\"summary_large_image\" />\\n<meta name=\"twitter:image\" content=\"https://lexi-companion-production.up.railway.app/assets/aida-og.png\" />\\n';\
 html = html.replace('</head>', ogTags + '</head>');\
 fs.writeFileSync(path, html);\
 \
 const manifestPath = '/app/client/dist/manifest.webmanifest';\
 const manifest = {\
-  name: 'AIDA',\
-  short_name: 'AIDA',\
+  name: 'Lexi Companion',\
+  short_name: 'Lexi Companion',\
   description: 'Aprenda Inglês por Imersão Ativa',\
   start_url: './',\
   display: 'standalone',\
@@ -55,18 +55,18 @@ if (fs.existsSync(assetsDir)) {\
     if (file.endsWith('.js') || file.endsWith('.html') || file.endsWith('.json')) {\
       const filePath = assetsDir + '/' + file;\
       let content = fs.readFileSync(filePath, 'utf8');\
-      content = content.replace(/https:\/\/www\.librechat\.ai/g, 'https://lexi-moodle-docker-production.up.railway.app');\
-      content = content.replace(/https:\/\/librechat\.ai/g, 'https://lexi-moodle-docker-production.up.railway.app');\
+      content = content.replace(/https:\/\/www\.librechat\.ai/g, 'https://moodle-production-fb7fa16a.up.railway.app');\
+      content = content.replace(/https:\/\/librechat\.ai/g, 'https://moodle-production-fb7fa16a.up.railway.app');\
       content = content.replace(/https:\/\/github\.com\/danny-avila\/LibreChat/g, 'https://wa.me/5511967239791');\
       content = content.replace(/noreply@librechat\.ai/g, 'noreply@experiasolutions.com.br');\
       content = content.replace(/contact@librechat\.ai/g, 'contato@experiasolutions.com.br');\
-      content = content.replace(/\"LibreChat\"/g, '\"AIDA\"');\
-      content = content.replace(/'LibreChat'/g, \"'AIDA'\");\
-      content = content.replace(/\x60LibreChat\x60/g, '\x60AIDA\x60');\
-      content = content.replace(/>LibreChat</g, '>AIDA<');\
-      content = content.replace(/Shared via LibreChat/gi, 'Compartilhado via AIDA');\
-      content = content.replace(/Powered by LibreChat/gi, 'Powered by AIDA');\
-      content = content.replace(/LibreChat/g, 'AIDA');\
+      content = content.replace(/\"LibreChat\"/g, '\"Lexi Companion\"');\
+      content = content.replace(/'LibreChat'/g, \"'Lexi Companion'\");\
+      content = content.replace(/\x60LibreChat\x60/g, '\x60Lexi Companion\x60');\
+      content = content.replace(/>LibreChat</g, '>Lexi Companion<');\
+      content = content.replace(/Shared via LibreChat/gi, 'Compartilhado via Lexi Companion');\
+      content = content.replace(/Powered by LibreChat/gi, 'Powered by Lexi Companion');\
+      content = content.replace(/LibreChat/g, 'Lexi Companion');\
       fs.writeFileSync(filePath, content);\
     }\
   }\
@@ -74,18 +74,18 @@ if (fs.existsSync(assetsDir)) {\
 const pkgPath = '/app/package.json';\
 if (fs.existsSync(pkgPath)) {\
   let pkg = JSON.parse(fs.readFileSync(pkgPath, 'utf8'));\
-  pkg.name = 'aida-agents-hub';\
-  pkg.description = 'AIDA Agents Hub — Plataforma de Imersão Ativa em Inglês com IA';\
+  pkg.name = 'lexi-companion';\
+  pkg.description = 'Lexi Companion — Plataforma de Imersão Ativa em Inglês com IA';\
   fs.writeFileSync(pkgPath, JSON.stringify(pkg, null, 2));\
 }\
 "
 
-# Variáveis padrão e Branding AIDA
+# Variáveis padrão e Branding Lexi Companion
 ENV HOST=0.0.0.0
 ENV PORT=8080
-ENV APP_TITLE="LexiQuest · AIDA Cyber-Zen RPG"
+ENV APP_TITLE="LexiQuest · Lexi Companion"
 ENV HELP_AND_FAQ_URL=https://wa.me/5511967239791
-ENV CUSTOM_FOOTER="[🏰 Santuário Moodle](https://lexi-moodle-docker-production.up.railway.app) · [🗺️ Mapa de Quests & Ranks](https://lexi-moodle-docker-production.up.railway.app) · [⚔️ Boss Raids com Gabe](https://wa.me/5511967239791) · Método SPARK"
+ENV CUSTOM_FOOTER="[🏰 Santuário Moodle](https://moodle-production-fb7fa16a.up.railway.app) · [🗺️ Mapa de Quests & Ranks](https://moodle-production-fb7fa16a.up.railway.app) · [⚔️ Boss Raids com Gabe](https://wa.me/5511967239791) · Método SPARK"
 ENV ALLOW_SHARED_LINKS_PUBLIC=true
 EXPOSE 8080
 
